@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -13,31 +14,33 @@ pipeline {
             }
         }
 
-      
+        stage('2. Application Build & Test') {
+            steps {
+                bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+                bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m py_compile app.py'
+            }
+        }
 
-stage('2. Application Build & Test') {
-    steps {
-        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+        stage('3. Build & Tag Docker Image') {
+            steps {
+                bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+            }
+        }
 
-        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m py_compile app.py'
+        stage('4. Push Image to Registry') {
+            steps {
+                bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
+        }
     }
-}
 
-
-      stage('3. Build & Tag Docker Image') {
-    steps {
-        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
-    }
-}
-
-      stage('4. Push Image to Registry') {
-    steps {
-        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
-    }
-}
     post {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+
+        failure {
+            echo "Pipeline failed!"
         }
     }
 }
