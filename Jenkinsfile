@@ -24,11 +24,11 @@ stage('2. Application Build & Test') {
 }
 
 
-        stage('3. Build & Tag Docker Image') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-            }
-        }
+      stage('3. Build & Tag Docker Image') {
+    steps {
+        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+    }
+}
 
         stage('4. Push Image to Registry') {
             steps {
