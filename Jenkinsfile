@@ -14,12 +14,15 @@ pipeline {
         }
 
       
+
 stage('2. Application Build & Test') {
     steps {
-        bat 'python --version'
-        bat 'python -m py_compile app.py'
+        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+
+        bat '"C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m py_compile app.py'
     }
 }
+
 
         stage('3. Build & Tag Docker Image') {
             steps {
