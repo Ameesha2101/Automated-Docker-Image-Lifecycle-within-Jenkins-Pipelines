@@ -13,11 +13,13 @@ pipeline {
             }
         }
 
-        stage('2. Application Build & Test') {
-            steps {
-                bat 'C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python314\\Scripts'
-            }
-        }
+      
+stage('2. Application Build & Test') {
+    steps {
+        bat 'python --version'
+        bat 'python -m py_compile app.py'
+    }
+}
 
         stage('3. Build & Tag Docker Image') {
             steps {
