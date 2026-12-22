@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python312\\Scripts'
+                bat 'C:\\Users\\Ameesha D\\AppData\\Local\\Programs\\Python\\Python314\\Scripts'
             }
         }
 
